@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>СистемаУправленияАрендойИгровыхАккаунтов</RootNamespace>
+    <AssemblyName>Система управления арендой игровых аккаунтов</AssemblyName>
+    <AssemblyTitle>Система управления арендой игровых аккаунтов</AssemblyTitle>
+    <Product>Система управления арендой игровых аккаунтов</Product>
+    <LangVersion>12.0</LangVersion>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.24" />
+  </ItemGroup>
+</Project>
