@@ -1,0 +1,43 @@
+<UserControl x:Class="СистемаУправленияАрендойИгровыхАккаунтов.Views.AccountsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <WrapPanel Margin="0,0,0,10">
+            <StackPanel Width="220" Margin="0,0,8,0">
+                <TextBlock Text="Название аккаунта" Margin="0,0,0,4"/>
+                <TextBox Text="{Binding FilterName, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Ready}"/>
+            </StackPanel>
+            <StackPanel Width="170" Margin="0,0,8,0">
+                <TextBlock Text="Игра" Margin="0,0,0,4"/>
+                <ComboBox ItemsSource="{Binding FilterGames}" DisplayMemberPath="Label" SelectedItem="{Binding FilterGame}" IsEnabled="{Binding Ready}"/>
+            </StackPanel>
+            <StackPanel Width="170" Margin="0,0,8,0">
+                <TextBlock Text="Статус" Margin="0,0,0,4"/>
+                <ComboBox ItemsSource="{Binding FilterStatuses}" SelectedItem="{Binding FilterStatus}" IsEnabled="{Binding Ready}"/>
+            </StackPanel>
+            <Button Content="Найти" VerticalAlignment="Bottom" Style="{StaticResource PrimaryButton}" Command="{Binding SearchCommand}"/>
+        </WrapPanel>
+        <WrapPanel Grid.Row="1" Margin="0,0,0,10">
+            <Button Content="Добавить" Command="{Binding AddAccountCommand}" Margin="0,0,8,0"/>
+            <Button Content="Изменить" Command="{Binding EditAccountCommand}" Margin="0,0,8,0"/>
+            <Button Content="Удалить" Command="{Binding DeleteAccountCommand}"/>
+        </WrapPanel>
+        <DataGrid Grid.Row="2" ItemsSource="{Binding Accounts}" SelectedItem="{Binding SelectedAccount}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Width="54" Binding="{Binding Id}"/>
+                <DataGridTextColumn Header="Название" Width="1.6*" Binding="{Binding Name}"/>
+                <DataGridTextColumn Header="Игра" Width="*" Binding="{Binding Game}"/>
+                <DataGridTextColumn Header="Логин" Width="*" Binding="{Binding Login}"/>
+                <DataGridTextColumn Header="Пароль" Width="*" Binding="{Binding Password}"/>
+                <DataGridTextColumn Header="₽/час" Width="100" Binding="{Binding HourlyPrice, StringFormat=N2}"/>
+                <DataGridTextColumn Header="Осталось" Width="112" Binding="{Binding Remaining}" ElementStyle="{StaticResource TimerText}"/>
+                <DataGridTextColumn Header="Статус" Width="165" Binding="{Binding Status}" ElementStyle="{StaticResource StatusText}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

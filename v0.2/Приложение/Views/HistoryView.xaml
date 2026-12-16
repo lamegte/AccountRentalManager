@@ -1,0 +1,28 @@
+<UserControl x:Class="СистемаУправленияАрендойИгровыхАккаунтов.Views.HistoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <WrapPanel Margin="0,0,0,10">
+            <DatePicker Width="150" Margin="0,0,8,0" SelectedDate="{Binding HistoryDate, Mode=OneWay}" IsEnabled="False"/>
+            <Button Content="Сегодня" IsEnabled="False" Margin="0,0,8,0"/>
+            <Button Content="Вся история" IsEnabled="False" Margin="0,0,8,0"/>
+            <Button Content="События аренды" IsEnabled="False"/>
+        </WrapPanel>
+        <TextBlock Grid.Row="1" Text="Завершено: 0    Общая стоимость: 0,00 ₽" Margin="0,0,0,10"/>
+        <DataGrid Grid.Row="2">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название аккаунта" Width="1.5*" Binding="{Binding Name}"/>
+                <DataGridTextColumn Header="Игра" Width="*" Binding="{Binding Game}"/>
+                <DataGridTextColumn Header="Начало" Width="*" Binding="{Binding StartedAt, StringFormat=dd.MM.yyyy HH:mm}"/>
+                <DataGridTextColumn Header="Завершение" Width="*" Binding="{Binding CompletedAt, StringFormat=dd.MM.yyyy HH:mm}"/>
+                <DataGridTextColumn Header="Продолжительность" Width="1.1*" Binding="{Binding Duration}"/>
+                <DataGridTextColumn Header="Стоимость, ₽" Width="*" Binding="{Binding TotalPrice, StringFormat=N2}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

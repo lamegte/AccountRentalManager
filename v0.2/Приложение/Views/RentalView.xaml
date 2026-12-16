@@ -1,0 +1,26 @@
+<UserControl x:Class="СистемаУправленияАрендойИгровыхАккаунтов.Views.RentalView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Width="420" HorizontalAlignment="Left">
+            <TextBlock Text="Игра" Margin="0,0,0,4"/>
+            <ComboBox ItemsSource="{Binding RentalGames}" SelectedItem="{Binding RentalGame}" IsEnabled="{Binding Ready}" Margin="0,0,0,10"/>
+            <TextBlock Text="Свободный аккаунт" Margin="0,0,0,4"/>
+            <ComboBox ItemsSource="{Binding AvailableAccounts}" SelectedItem="{Binding RentalAccount}" DisplayMemberPath="Name" IsEnabled="{Binding Ready}" Margin="0,0,0,10"/>
+            <TextBlock Text="Количество часов" Margin="0,0,0,4"/>
+            <TextBox Text="{Binding RentalHours, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Ready}" Margin="0,0,0,10"/>
+            <TextBlock Text="{Binding RentalTotal, StringFormat=Итоговая стоимость: {0}}" Margin="0,0,0,10"/>
+            <TextBlock Text="{Binding RentalMessage}" Foreground="{StaticResource ExpiredBrush}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+            <Button Content="Оформить аренду" Command="{Binding StartRentalCommand}" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left"/>
+            <Border Background="{StaticResource SurfaceBrush}" Padding="12" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="Данные аккаунта" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBlock Text="{Binding ReceiptName, StringFormat=Название: {0}}"/>
+                    <TextBlock Text="{Binding ReceiptLogin, StringFormat=Логин: {0}}"/>
+                    <TextBlock Text="{Binding ReceiptPassword, StringFormat=Пароль: {0}}"/>
+                    <TextBlock Text="{Binding ReceiptEnd, StringFormat=Окончание аренды: {0}}"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
